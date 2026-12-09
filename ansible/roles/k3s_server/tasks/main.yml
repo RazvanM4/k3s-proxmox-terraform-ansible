@@ -7,6 +7,7 @@
       --write-kubeconfig-mode=0644
   args:
     creates: /usr/local/bin/k3s
+  no_log: true
   when: inventory_hostname == groups['k3s_server'][0]
 
 - name: Join secondary HA k3s control-plane nodes
@@ -16,4 +17,5 @@
       --disable=servicelb
   args:
     creates: /usr/local/bin/k3s
+  no_log: true
   when: inventory_hostname != groups['k3s_server'][0]
